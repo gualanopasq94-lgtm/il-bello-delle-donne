@@ -297,6 +297,12 @@ footer .band{padding-top:170px}
   .tab[aria-selected=true]{border-color:var(--wine)}
   .tab[aria-selected=true]{background:var(--wine)}
 }
+/* ===== video attrezzi sotto le categorie ===== */
+.attrezzi{margin:clamp(28px,4vw,48px) auto 0;width:min(100%,300px);aspect-ratio:9/16;pointer-events:none}
+.attrezzi video{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 80%,transparent 100%);mask-composite:intersect}
+@media(max-width:860px){.lcol{display:contents}.attrezzi{order:3;width:min(70%,260px);margin-top:8px}}
 </style>
 </head>
 <body>
@@ -348,7 +354,12 @@ footer .band{padding-top:170px}
     <p>Ogni servizio comincia con qualche minuto di conversazione davanti allo specchio. Il prezzo del colore dipende da lunghezza e quantità: te lo diciamo prima di iniziare, sempre.</p>
   </div>
   <div class="carta">
-    <div class="tabs" id="tabs" role="tablist" aria-label="Categorie del listino"></div>
+    <div class="lcol">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Categorie del listino"></div>
+      <figure class="attrezzi" aria-hidden="true">
+        <video src="attrezzi.mp4" muted loop playsinline autoplay preload="metadata" disablepictureinpicture></video>
+      </figure>
+    </div>
     <div class="sheet" id="sheet" role="tabpanel" aria-live="polite"></div>
   </div>
   <div class="gift">
@@ -438,6 +449,9 @@ const DAYS = ["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì"
 const PHONE = "390315550142";
 const $ = id => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+{ const av = document.querySelector(".attrezzi video");
+  if (av) { if (reduce) { av.removeAttribute("autoplay"); av.pause(); }
+    else new IntersectionObserver(([e]) => { e.isIntersecting ? av.play().catch(()=>{}) : av.pause(); }).observe(av); } }
 
 /* listino */
 const tabs = $("tabs"), sheet = $("sheet");
