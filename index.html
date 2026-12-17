@@ -261,7 +261,10 @@ footer .band{padding-block:48px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.slot,header,.panel{transition:none;animation:none}}
 
 /* ===== passaggi sfumati: nessuna linea netta tra i colori ===== */
-header.solid:after{content:"";position:absolute;left:0;right:0;top:100%;height:34px;pointer-events:none;background:linear-gradient(rgba(74,18,40,.55),rgba(74,18,40,0))}
+header.solid{background:linear-gradient(to bottom,rgba(74,18,40,.97) 0%,rgba(74,18,40,.94) 62%,rgba(74,18,40,.55) 82%,rgba(74,18,40,0) 100%);backdrop-filter:none;-webkit-backdrop-filter:none;padding-bottom:40px}
+header{pointer-events:none}header a,header button,header nav{pointer-events:auto}
+.beat .small:before,.hcopy .kicker:before,.cue:after,.chap .bar{display:none}
+.beat .small,.hcopy .kicker{gap:0}
 body.menu-open header:after{display:none}
 .screen{box-shadow:none;border-radius:0;background:none;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 88%,transparent);
@@ -282,7 +285,7 @@ footer{background:linear-gradient(to bottom,var(--bg) 0,var(--wine2) 140px)}
 footer .band{padding-top:170px}
 @media(max-width:860px){
   .screen{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 100%);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 100%);-webkit-mask-composite:source-over;mask-composite:add}
-  .chap{left:max(5vw,16px);right:max(5vw,16px);top:22px;bottom:auto}
+  .chap{left:max(5vw,16px);right:max(5vw,16px);top:40px;bottom:auto}
   .tab{background-image:none;border-color:var(--line)}
   .tab[aria-selected=true]{border-color:var(--wine)}
   .tab[aria-selected=true]{background:var(--wine)}
